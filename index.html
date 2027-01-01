@@ -119,6 +119,9 @@
     .team{padding:3px 5px}.team-name{font-size:11px}.team-score{font-size:18px}.mini{padding:2px 5px;font-size:9px}
   }
 
+@media(max-width:850px){.actions{justify-content:flex-start;min-width:0}}
+[hidden]{display:none!important}
+.imported-math{display:inline-block;vertical-align:middle;max-width:100%;height:auto}.math-pending{white-space:pre-wrap}
 </style>
 </head>
 <body>
@@ -127,7 +130,7 @@
     <div class="brand"><div class="brand-mark">R</div><div><h1>Riskuj!</h1><small>třídní kvíz</small></div></div>
     <div class="actions">
       <button class="btn" id="setupBtn">⚙ Nastavení</button>
-      <button class="btn primary" id="editorBtn">✎ Upravit otázky</button>
+      <button class="btn" id="excelBtn">Excel</button><button class="btn primary" id="editorBtn">✎ Upravit otázky</button>
       <button class="btn" id="downloadHtmlTop">⬇ Stáhnout HTML</button>
       <button class="btn gold" id="finalBtn">★ Finální Riskuj</button>
       <button class="btn" id="fullscreenBtn">⛶ Celá obrazovka</button>
@@ -215,6 +218,16 @@
 </div>
 
 
+<div class="overlay" id="excelOverlay" role="dialog" aria-modal="true">
+ <div class="modal" style="max-width:560px">
+  <div class="modal-head"><div class="q-cat">Vlastní otázky z Excelu</div><div></div><button class="close" id="closeExcel">×</button></div>
+  <p>Stáhni šablonu, vyplň kategorie, body, otázky a odpovědi. Nahraj soubor .xlsx a spusť vlastní hru.</p>
+  <div class="transfer-actions"><button class="btn" id="excelTemplate">⬇ Stáhnout šablonu</button><button class="btn primary" id="excelUpload">⬆ Nahrát Excel</button><input id="excelFile" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></div>
+  <p id="excelStatus" role="status" aria-live="polite"></p>
+  <div class="transfer-actions"><button class="btn primary" id="excelStart" disabled>Spustit vlastní hru</button><button class="btn" id="excelRestore" hidden>Vrátit předchozí hru</button></div>
+ </div>
+</div>
+
 <div class="overlay" id="editorOverlay" role="dialog" aria-modal="true">
   <div class="modal editor-modal">
     <div class="editor-head">
@@ -260,6 +273,148 @@
 <div class="toast" id="toast"></div>
 
 <script id="embeddedVariant">window.__RISKUJ_EMBEDDED_VARIANT__={"format":"riskuj-quiz","version":3,"variantId":"recovered-1787907937-0a0d7a","quizData":{"title":"Riskuj! – Alkohol, rekordy a netradiční sporty","categories":[{"name":"Alkohol I","questions":[{"value":100,"question":"Jak namíchám long island iced tea?","answer":"Smíchám gin, rum, tequila, vodka a Triple sec, doleje se kolou a zamíchá, podává se s ledem a limetkou.","note":"","source":"","video":""},{"value":100,"question":"Kolik % má nejsilnější pivo na světě s názvem Snake Venom?","answer":"67,5%","note":"","source":"","video":""},{"value":100,"question":"Co je to Oenofóbia?","answer":"Strach z vína.","note":"","source":"","video":""},{"value":100,"question":"Které tři suroviny původní bavorský předpis z roku 1516 výslovně povoloval pro vaření piva?","answer":"Vodu, slad a chmel.","note":"","source":"","video":""},{"value":100,"question":"Kolik bublinek je v 1 lahvi šampusu (0,75 l)?","answer":"49 milionů","note":"","source":"","video":""}]},{"name":"Alkohol II","questions":[{"value":100,"question":"Z jaké rostliny se vyrábí alkohol Akvavit?","answer":"Jedná se o skandinávskou kmínovou pálenku, která zraje v sudech.","note":"","source":"","video":""},{"value":100,"question":"Jaký je rekordní čas ve vypití litru piva?","answer":"Litr piva za 1,3 sekundy","note":"Američan Steven Petrosino","source":"","video":""},{"value":100,"question":"Kolik bylo maximálně naměřeno promile v krvi?","answer":"Světových 12,3 promile","note":"Absolutní světový unikát údajně patřil pětačtyřicetiletému Polákovi Andrzejovi W., který po bujaré oslavě s kamarády nadýchal tuto hodnotu a přežil to.","source":"","video":""},{"value":100,"question":"Kolik litrů čistého alkoholu vypije ročně průměrný Čech?","answer":"14,26 litrů čistého alkoholu","note":"","source":"","video":""},{"value":100,"question":"Co znamená pivní zkratka IPA?","answer":"India Pale Ale.","note":"Jde o styl pale ale historicky spojený s britským exportem piva do Indie.","source":"","video":""}]},{"name":"Bizarní rekordy I","questions":[{"value":100,"question":"Kolik lžic se podařilo rekordmanovi najednou vybalancovat na obličeji?","answer":"31 lžic.","note":"Rekord vytvořil Dalibor Jablanović v Srbsku v roce 2013.","source":"https://www.google.com/search?sca_esv=a4ac375be92b09b0&sxsrf=APpeQnveChZsbPGqHSOKTPSRE7O3qD61Mw:1787818614147&udm=2&fbs=ABfTbFV0iOAe5bfNeqyKguXm6dMy_0ApBOceFCSJ56j3b6FgHpuZ0DcWv6_1pA5zX2_7TY-S3VIpUwRW1Fgi70iaME_QUliHEIgTUZp8zB7vYq3TigVUJD14-rBZ3aVw_3gpRkzB_JWW0CkVebbsbMMi_1__ZcU-niwUHnvzmXVgPimy_mYA5ymbV9Stxrsb-vB1P3sU3IlS8Bd66dI0poHqsvrdN66Vqg&q=Most+spoons+balanced+on+the+face&sa=X&ved=2ahUKEwiZ26yrr8CWAxVkgf0HHSZCFVoQtKgLegQIIRAB&biw=1912&bih=914&dpr=1#sv=CAMSURoyKhBlLWRIM2NYS05PMENyYVJNMg5kSDNjWEtOTzBDcmFSTToORjFvc0twalpJRXlDNU0gBCoXCgFzEhBlLWRIM2NYS05PMENyYVJNGAEwARgHIIWIxawFOgBKCBABGAEgASgB","video":""},{"value":100,"question":"Jak dlouhý byl nejdelší jednotlivý nehet v historii Guinnessových rekordů?","answer":"197,8 cm.","note":"Šlo o nehet na palci Shridara Chillala. Součet nehtů jeho levé ruky dosáhl 909,6 cm.","source":"https://www.google.com/search?sca_esv=a4ac375be92b09b0&sxsrf=APpeQnvQyK-zduW-mD1PiN7TqH4-ghjFoQ:1787819630673&udm=2&fbs=ABfTbFV0iOAe5bfNeqyKguXm6dMy_0ApBOceFCSJ56j3b6FgHhiePJsdpZG-T28G_MN3pIvI-Ch6soQlOkkTPdB4fqf42AB7ptCheB3-PdzShKgqiIF06sy-CtoOgbfcmPpbXRS1S5x5GkV-ZvatwOMhfzrpaEIB5DnVrAQ1dMkz5rQTpae1MoS0KNYUxnu2nokujzIlf9xv16BTkItaAA7557ipv4R4hg&q=worlds+longest+nail&sa=X&ved=2ahUKEwjlx4iQs8CWAxV88bsIHZ9lGycQtKgLegQIHhAB&biw=1912&bih=914&dpr=1","video":""},{"value":100,"question":"Jaký je rekordní počet sirek v nose?","answer":"81","note":"","source":"","video":""},{"value":100,"question":"Jaký je rekord ve vykulení očních bulv v mm?","answer":"18 mm","note":"","source":"","video":"https://www.youtube.com/watch?v=AhwYI6Ms5kI"},{"value":100,"question":"Kolik měřil nejdelší knír žijícího muže zaznamenaný Guinness World Records?","answer":"63,5 cm.","note":"Rekord Paula Slosara byl změřen v roce 2022.","source":"https://www.google.com/search?q=worlds+longest+moustache&sca_esv=a4ac375be92b09b0&udm=2&biw=1912&bih=914&sxsrf=APpeQnuyQXA2OPwqx8-IW9_9zh75M3GhhQ%3A1787819632648&ei=cPaPauOQJ66J9u8Pg9uwwQs&ved=0ahUKEwjjiIGRs8CWAxWuhP0HHYMtLLgQ4dUDCBE&uact=5&oq=worlds+longest+moustache&gs_lp=Egtnd3Mtd2l6LWltZyIYd29ybGRzIGxvbmdlc3QgbW91c3RhY2hlMgcQABiABBgTSPMTULsFWL0ScAF4AJABAJgBOaAB0gOqAQE5uAEDyAEA-AEBmAIKoAKgBMICCBAAGAcYHhgKwgIJEAAYgAQYChgLwgIEEAAYHsICBhAAGB4YCsICBxAAGIAEGArCAgkQABiABBgTGArCAggQABgeGBMYCsICChAAGAgYHhgTGAqYAwCIBgGSBwIxMKAHjR2yBwE5uAeaBMIHBzAuNS4zLjLIBzaACAE&sclient=gws-wiz-img","video":""}]},{"name":"Bizarní rekordy II","questions":[{"value":100,"question":"Jaký je rekord ve skákání po schodech na hlavě směrem vzhůru?","answer":"35 schodů","note":"","source":"","video":"https://www.youtube.com/watch?v=AhwYI6Ms5kI"},{"value":100,"question":"Kolik dřevěných záchodových prkének rozbil Kevin Shelley hlavou za jednu minutu?","answer":"46 prkének.","note":"Rekord vznikl v Kolíně nad Rýnem v roce 2007. Rozhodně nezkoušet ve třídě.","source":"","video":"https://www.youtube.com/watch?v=BsawMWxSNDc"},{"value":100,"question":"Jak hlasité bylo rekordní mužské říhnutí Nevilla Sharpa?","answer":"112,4 dB.","note":"Guinness uvádí 112,4 dB; výkon byl zaznamenán v Austrálii v roce 2021.","source":"","video":"https://www.youtube.com/watch?v=7Dg9O8Mmb9g"},{"value":100,"question":"Za kolik sekund byl v roce 2025 zaběhnut světový rekord na 100 m po čtyřech?","answer":"14,55 sekundy.","note":"Ryusei Yonee vytvořil rekord v Japonsku 24. září 2025.","source":"","video":"https://www.youtube.com/watch?v=rJNbAaYj1IY"},{"value":100,"question":"Jak se jmenuje člověk držící nejvíce guinessových rekordů?","answer":"Ashirita Furman","note":"Celkově stanovil 700 rekordů, aktuálně drží 200","source":"https://www.google.com/search?sca_esv=a4ac375be92b09b0&sxsrf=APpeQnv8L2KtrkPNQk2vU5oBkjFadEsn2w:1787822063106&udm=2&fbs=ABfTbFV0iOAe5bfNeqyKguXm6dMy_0ApBOceFCSJ56j3b6FgHhiePJsdpZG-T28G_MN3pIuFnO_Fa78g23E86wN4XP61a7njJn91Zz4vrgM8j9OsMjq9YjIN3vljDH-hbQoEOmra2-D4yogAa9Geo_CGGSt7MvhkDnDAGEK9LfyU2NXbOBOrYdk8SWf-QRdrmUL2ud_R-lfb&q=ashrita+furman&sa=X&ved=2ahUKEwjjv_iXvMCWAxUClP0HHXALIWgQtKgLegQIFRAB&biw=1912&bih=914&dpr=1","video":""}]},{"name":"Netradiční sporty","questions":[{"value":100,"question":"Jaká netradiční odměna pro vítěze je spojena se závody v nošení manželek?","answer":"Hmotnost nesené partnerky v pivu.","note":"Tato bizarní cena je tradičně spojena s wife carrying; závody mají kořeny ve Finsku.","source":"https://www.investing.com/news/world-news/lithuanian-couple-defends-world-wifecarrying-championship-title-1916635","video":"https://www.youtube.com/watch?v=pbRj1R6jW2w"},{"value":100,"question":"V které zemi se koná mistrovství světa v „bog snorkelling“ – šnorchlování v rašeliništi?","answer":"Ve Walesu.","note":"Závod se koná u Llanwrtyd Wells. Účastníci absolvují dvě délky rašelinného příkopu s maskou, šnorchlem a ploutvemi.","source":"https://www.visitwales.com/event/sporting-event/world-bogsnorkelling-championships-603021","video":"https://www.youtube.com/watch?v=jVuabhIYHaY"},{"value":100,"question":"V jaké domácí práci se koná každoroční mistrovství světa?","answer":"žehlení - extreme ironing","note":"","source":"","video":"https://www.youtube.com/watch?v=aLf4FTDUB2k"},{"value":100,"question":"K jakému modernímu sportu by bylo možné přirovnat Dutch canal jumping?","answer":"Skok o tyči","note":"","source":"","video":"https://www.youtube.com/watch?v=eZuG2MGrt-M"},{"value":100,"question":"Jak se jmenuje japonský oblíbený sport, který snoubí to nejlepší z amerického fotbalu, vlajkované a bojových umění?","answer":"Bo-Taoshi","note":"Tento sport budeme letos hodně trénovat v rámci TV a těšíme se na mezinárodní soutěže.","source":"","video":"https://www.youtube.com/watch?v=RCa7lwBGkEs"}]}],"final":{"category":"","question":"","answer":"","note":"","source":"","time":45}},"settings":{"title":"Riskuj! – Alkohol, rekordy a netradiční sporty","defaultTime":30,"subtractWrong":true,"autoTimer":false,"soundTimer":true,"teams":[{"name":"Tým 1"},{"name":"Tým 2"},{"name":"Tým 3"},{"name":"Tým 4"}]}};</script>
+<script>
+/* XLSX import/export for Riskuj. Workbook data stays in this browser.
+   OOXML only, no Excel formula execution, external references, macros or HTML. */
+(()=>{'use strict';
+const enc=new TextEncoder(),dec=new TextDecoder('utf-8'),NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main',REL='http://schemas.openxmlformats.org/officeDocument/2006/relationships',PKG='http://schemas.openxmlformats.org/package/2006/relationships',XDR='http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing',DRAW='http://schemas.openxmlformats.org/drawingml/2006/main';
+const MAX_FILE=35*1024*1024,MAX_TOTAL=100*1024*1024,MAX_ENTRY=24*1024*1024,MAX_CARDS=101,MAX_IMAGE_SIZE=1200,MAX_IMAGES=200;
+const cols=['Kategorie', 'Body', 'Otázka', 'Odpověď', 'Poznámka', 'Obrázek k otázce', 'Obrázek k odpovědi', 'Čas (s)', 'Video k otázce', 'Video k odpovědi'];
+const norm=s=>String(s??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s+/g,' ').trim();
+const get=(n,k)=>n.getAttribute(k),list=(n,k)=>[...n.getElementsByTagNameNS('*',k)],child=(n,k)=>[...n.children].find(x=>x.localName===k),txt=(n,k)=>child(n,k)?.textContent||'',rid=n=>n.getAttributeNS(REL,'id')||n.getAttribute('r:id')||[...n.attributes].find(a=>a.localName==='id')?.value;
+const fail=s=>{throw new Error(s);};
+const addr=(col,row)=>{let a='';for(let n=col+1;n>0;n=Math.floor((n-1)/26))a=String.fromCharCode(65+(n-1)%26)+a;return a+(row+1)};
+function coord(a){const m=String(a).match(/^([A-Z]+)([1-9]\d*)$/i);if(!m)return null;let col=0;for(const x of m[1].toUpperCase())col=col*26+x.charCodeAt(0)-64;return [col-1,+m[2]-1]}
+function target(base,t){if(!t||/^[a-z]+:|^\/\//i.test(t)||t.includes('\\'))fail('Neplatný odkaz uvnitř sešitu.');const p=t.startsWith('/')?[]:base.split('/').slice(0,-1);for(const s of t.replace(/^\//,'').split('/')){if(!s||s==='.')continue;if(s==='..'){if(!p.length)fail('Neplatný odkaz uvnitř sešitu.');p.pop()}else p.push(s)}return p.join('/')}
+const relpath=p=>p.replace(/([^/]+)$/,'_rels/$1.rels');
+function parseXml(bytes){const s=dec.decode(bytes);if(/<!DOCTYPE|<!ENTITY/i.test(s))fail('Nepodporovaný XML obsah.');const d=new DOMParser().parseFromString(s,'application/xml');if(d.querySelector('parsererror'))fail('Soubor obsahuje neplatné XML.');return d;}
+async function unzip(buffer){
+ const a=new Uint8Array(buffer),v=new DataView(buffer);if(a.length>MAX_FILE||a.length<22)fail('Soubor je prázdný nebo přesahuje 35 MB.');
+ let end=-1;for(let i=a.length-22;i>=Math.max(0,a.length-65557);i--)if(v.getUint32(i,true)===0x06054b50&&i+22+v.getUint16(i+20,true)===a.length){end=i;break}
+ if(end<0||v.getUint16(end+4,true)||v.getUint16(end+6,true))fail('Neplatný soubor XLSX.');const n=v.getUint16(end+10,true),start=v.getUint32(end+16,true),size=v.getUint32(end+12,true);
+ if(n>12000||start+size>end||n===65535)fail('Sešit je příliš složitý.');let p=start,total=0;const m=new Map(),cache=new Map();
+ for(let i=0;i<n;i++){if(p+46>end||v.getUint32(p,true)!==0x02014b50)fail('Poškozený sešit.');const flags=v.getUint16(p+8,true),method=v.getUint16(p+10,true),compressed=v.getUint32(p+20,true),uncompressed=v.getUint32(p+24,true),nl=v.getUint16(p+28,true),extra=v.getUint16(p+30,true),comment=v.getUint16(p+32,true),offset=v.getUint32(p+42,true);
+ if(p+46+nl+extra+comment>end||flags&1||![0,8].includes(method)||uncompressed>MAX_ENTRY||(total+=uncompressed)>MAX_TOTAL)fail('Sešit je příliš velký, poškozený nebo zašifrovaný.');
+ const name=dec.decode(a.subarray(p+46,p+46+nl));if(name.includes('\\')||name.startsWith('/')||name.split('/').includes('..')||m.has(name))fail('Neplatná struktura sešitu.');
+ if(offset+30>end||v.getUint32(offset,true)!==0x04034b50)fail('Poškozená položka sešitu.');const local=offset+30+v.getUint16(offset+26,true)+v.getUint16(offset+28,true);if(local+compressed>start)fail('Poškozená položka sešitu.');m.set(name,{local,compressed,uncompressed,method});p+=46+nl+extra+comment;}
+ async function bytes(name){if(cache.has(name))return cache.get(name);const x=m.get(name);if(!x)fail('V sešitu chybí '+name+'.');const part=a.subarray(x.local,x.local+x.compressed);let result;
+ if(x.method===0)result=part.slice();else {if(!globalThis.DecompressionStream)fail('Tento prohlížeč neumí otevřít XLSX. Použij novější prohlížeč.');let stream;try{stream=new Blob([part]).stream().pipeThrough(new DecompressionStream('deflate-raw'))}catch{fail('Prohlížeč nepodporuje kompresi XLSX.')}const reader=stream.getReader(),out=new Uint8Array(x.uncompressed);let pos=0;try{while(true){const {value,done}=await reader.read();if(done)break;if(pos+value.length>out.length){await reader.cancel();fail('Poškozený nebo příliš velký sešit.')}out.set(value,pos);pos+=value.length}}finally{reader.releaseLock()}if(pos!==out.length)fail('Poškozený sešit.');result=out}
+ if(result.length!==x.uncompressed)fail('Poškozená položka sešitu.');cache.set(name,result);return result;}
+ return {has:name=>m.has(name),bytes,xml:async n=>parseXml(await bytes(n))};
+}
+async function rels(z,base){const f=relpath(base),m=new Map();if(!z.has(f))return m;for(const r of list(await z.xml(f),'Relationship')){if(get(r,'TargetMode')==='External')continue;m.set(get(r,'Id'),{path:target(base,get(r,'Target')),type:get(r,'Type')||''});}return m;}
+const allowedImage=(p)=>/\.(png|jpe?g|gif|webp|bmp)$/i.test(p);
+function dataurl(bytes,type){return new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=no;fr.readAsDataURL(new Blob([bytes],{type}));});}
+function rasterType(a){if(a[0]===137&&a[1]===80&&a[2]===78&&a[3]===71)return'image/png';if(a[0]===255&&a[1]===216)return'image/jpeg';if(a[0]===71&&a[1]===73&&a[2]===70)return'image/gif';if(a[0]===82&&a[1]===73&&a[8]===87&&a[9]===69)return'image/webp';if(a[0]===66&&a[1]===77)return'image/bmp';return null}
+async function raster(a){const type=rasterType(a);if(!type)fail('Obrázek musí být PNG, JPG, GIF, WEBP nebo BMP.');const u=URL.createObjectURL(new Blob([a],{type}));try{const img=new Image();img.src=u;await img.decode();if(!img.width||!img.height||img.width*img.height>45e6)fail('Obrázek má příliš velké rozměry.');
+ if(type==='image/png'&&a.length<350000&&Math.max(img.width,img.height)<=MAX_IMAGE_SIZE)return await dataurl(a,type);
+ if(type==='image/jpeg'&&a.length<350000&&Math.max(img.width,img.height)<=MAX_IMAGE_SIZE)return await dataurl(a,type);
+ const scale=Math.min(1,MAX_IMAGE_SIZE/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,canvas.width,canvas.height);let d=canvas.toDataURL('image/png');if(d.length>600000){ctx.globalCompositeOperation='destination-over';ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);d=canvas.toDataURL('image/jpeg',.84)}return d;
+ }catch(e){if(e.message?.includes('Obrázek'))throw e;fail('Obrázek nelze načíst.')}finally{URL.revokeObjectURL(u)}}
+async function imagesByDrawing(z,doc,sheet,decodeImage){
+ const map=new Map(),rs=await rels(z,sheet);
+ for(const drawing of list(doc,'drawing')){const dr=rs.get(rid(drawing));if(!dr)continue;const d=await z.xml(dr.path),drs=await rels(z,dr.path);
+ for(const a of [...list(d,'oneCellAnchor'),...list(d,'twoCellAnchor')]){const from=child(a,'from'),p=child(a,'pic');if(!from||!p)continue;const row=Number(txt(from,'row')),col=Number(txt(from,'col')),blip=list(p,'blip')[0],id=blip?.getAttributeNS(REL,'embed')||blip?.getAttribute('r:embed');if(!id)continue;const link=drs.get(id);if(!link||!allowedImage(link.path))fail('Vložený obrázek se nepodařilo načíst. Použij PNG nebo JPG.');if(row<1||col<0||col>9)continue;const k=addr(col,row);if(map.has(k))fail('U buňky '+k+' je více obrázků. Nech v ní jen jeden.');map.set(k,await decodeImage(link.path));}}
+ return map;
+}
+async function richImages(z,workbookRels,decodeImage){
+ // Excel 365 "Place in cell" saves a local image as a rich value, referenced
+ // by a cell's 1-based vm and the metadata XLRICHVALUE chain.
+ const paths=[...workbookRels.values()].map(x=>x.path);
+ const pick=(pattern,defaultPath)=>paths.find(x=>pattern.test(x))||(z.has(defaultPath)?defaultPath:null);
+ const meta=pick(/\/metadata\.xml$/i,'xl/metadata.xml'),values=pick(/\/rdrichvalue\.xml$/i,'xl/richData/rdrichvalue.xml'),structures=pick(/\/rdrichvaluestructure\.xml$/i,'xl/richData/rdrichvaluestructure.xml'),relations=pick(/\/richvaluerel\.xml$/i,'xl/richData/richValueRel.xml');
+ if(!meta||!values||!structures||!relations)return async()=>null;
+ const md=await z.xml(meta),future=list(md,'futureMetadata').find(x=>get(x,'name')==='XLRICHVALUE'),types=list(md,'metadataType'),typeIndex=types.findIndex(x=>get(x,'name')==='XLRICHVALUE')+1,valueMeta=list(md,'valueMetadata')[0];if(!future||!valueMeta||!typeIndex)return async()=>null;
+ const blocks=[...future.children].filter(x=>x.localName==='bk'),vm=[...valueMeta.children].filter(x=>x.localName==='bk'),v=list(await z.xml(values),'rv'),st=list(await z.xml(structures),'s'),ids=list(await z.xml(relations),'rel'),rs=await rels(z,relations);
+ return async index=>{const rc=list(vm[index-1]||document.createElement('none'),'rc').find(x=>+get(x,'t')===typeIndex);if(!rc)return null;const rvb=list(blocks[+get(rc,'v')]||document.createElement('none'),'rvb')[0];if(!rvb)return null;const r=v[+get(rvb,'i')];if(!r)return null;const structure=st[+get(r,'s')];if(!structure||get(structure,'t')!=='_localImage')return null;const keys=[...structure.children],slot=keys.findIndex(x=>get(x,'n')==='_rvRel:LocalImageIdentifier'),j=+([...r.children][slot]?.textContent??NaN),entry=rs.get(rid(ids[j]||document.createElement('none')));if(!entry||!allowedImage(entry.path))return null;return await decodeImage(entry.path);};
+}
+async function read(file){
+ if(file.size>MAX_FILE)fail('Soubor přesahuje 35 MB. Rozděl ho do více souborů.');
+ const buffer=await file.arrayBuffer(),z=await unzip(buffer);if(!z.has('xl/workbook.xml'))fail('Očekávám soubor Excel .xlsx.');
+ const book=await z.xml('xl/workbook.xml'),wr=await rels(z,'xl/workbook.xml'),sheets=list(book,'sheet'),sheet=sheets.find(x=>norm(get(x,'name'))==='otazky')||sheets[0],filePath=sheet&&wr.get(rid(sheet))?.path;if(!filePath)fail('Sešit nemá list s otázkami.');
+ const doc=await z.xml(filePath),sharedPath=[...wr.values()].find(x=>x.type.endsWith('/sharedStrings'))?.path||'xl/sharedStrings.xml',shared=z.has(sharedPath)?list(await z.xml(sharedPath),'si').map(x=>list(x,'t').map(t=>t.textContent).join('')):[];
+ const imageCache=new Map();let totalImages=0,imageBytes=0;
+ const decodeImage=async p=>{if(imageCache.has(p))return imageCache.get(p);if(++totalImages>MAX_IMAGES)fail('Příliš mnoho obrázků.');const d=await raster(await z.bytes(p));imageBytes+=d.length;if(imageBytes>2.6*1024*1024)fail('Obrázky přesahují kapacitu místního úložiště. Zmenši je.');imageCache.set(p,d);return d;};
+ const rich=await richImages(z,wr,decodeImage),anchored=await imagesByDrawing(z,doc,filePath,decodeImage);
+ const rows=new Map();
+ function cell(r,c){if(!rows.has(r))rows.set(r,new Map());const row=rows.get(r);if(!row.has(c))row.set(c,{text:'',image:null});return row.get(c);}
+ for(const c of list(doc,'c')){const co=coord(get(c,'r'));if(!co)continue;const [col,row]=co;if(col>9||row>100000)continue;const v=txt(c,'v'),t=get(c,'t'),vm=get(c,'vm'),x=cell(row,col);
+ if(vm&&row>0&&col<=9){x.image=await rich(+vm);if(x.image&&t==='e')continue;if(t==='e'&&!x.image)fail('Nepodporovaný obrázek nebo chybová hodnota v buňce '+addr(col,row)+'.');}
+ if(t==='s'){if(v!==''&&shared[+v]===undefined)fail('Poškozený text v '+addr(col,row));x.text=shared[+v]||'';}
+ else if(t==='inlineStr')x.text=list(child(c,'is')||c,'t').map(n=>n.textContent).join('');
+ else if(t==='e'){if(row>0)fail('Buňka '+addr(col,row)+' obsahuje chybu Excelu.');}
+ else if(t==='b')x.text=v==='1'?'ANO':'NE';
+ else x.text=v;
+ if(child(c,'f')&&v==='')fail('Buňka '+addr(col,row)+' obsahuje nevyhodnocený excelový vzorec. Zadej text nebo výsledek.');
+ x.text=x.text.trim();if(x.text.length>2000)fail('Text v '+addr(col,row)+' je příliš dlouhý (max. 2000 znaků).');}
+ for(const [a,d] of anchored){const [col,row]=coord(a),x=cell(row,col);if(x.image)fail('V buňce '+a+' je více obrázků.');x.image=d;}
+
+ const header=rows.get(0);for(let c=0;c<4;c++)if(norm(header?.get(c)?.text)!==norm(cols[c]))fail('Zkontroluj záhlaví. První sloupce musí být Kategorie, Body, Otázka, Odpověď.');
+ const categories=[], group=new Map();let final={category:'',question:'',answer:'',note:'',source:'',time:45};let count=0;
+ for(const [r,row] of [...rows.entries()].sort((a,b)=>a[0]-b[0])){
+  if(r===0)continue;const get=c=>row.get(c)||{text:'',image:null},t=c=>get(c).text||'';
+  if(![...row.entries()].some(([c,x])=>c>=2&&(x.text||x.image)))continue; // prepared blank template rows
+  if(!t(0)||(!t(2)&&!get(2).image&&!get(5).image)||(!t(3)&&!get(3).image&&!get(6).image))fail('Řádek '+(r+1)+': vyplň kategorii, otázku i odpověď.');
+  if(t(0).length>80)fail('Příliš dlouhý název kategorie na řádku '+(r+1)+'.');
+  if(+t(7)&&(!/^\d+$/.test(t(7))||+t(7)<5||+t(7)>300)||t(7)&&!+t(7))fail('Řádek '+(r+1)+': čas musí být 5 až 300 s.');
+  const q={question:t(2),answer:t(3),note:t(4),source:'',image:get(5).image||get(2).image||'',revealImage:get(6).image||get(3).image||'',questionVideo:t(8),video:t(9)};
+  if(get(2).image&&get(5).image||get(3).image&&get(6).image)fail('Řádek '+(r+1)+': použij jen jeden obrázek k otázce a odpovědi.');
+  if(t(7))q.time=+t(7);
+  for(const field of ['questionVideo','video'])if(q[field]&&!/^https:\/\//i.test(q[field]))fail('Řádek '+(r+1)+': video musí být HTTPS odkaz.');
+  if(norm(t(0))==='finale'){if(final.question)fail('Finále může mít jen jeden řádek.');if(q.image||q.revealImage||q.video||q.questionVideo)fail('Finále podporuje pouze text a vzorce.');final={category:'Finále',question:q.question,answer:q.answer,note:q.note,time:q.time||45};continue;}
+  if(!/^\d+$/.test(t(1))||+t(1)>999999)fail('Řádek '+(r+1)+': body musí být celé nezáporné číslo.');
+  q.value=+t(1);
+  let cat=group.get(t(0));if(!cat){if(categories.length>=10)fail('Nejvýše 10 kategorií.');cat={name:t(0),questions:[]};group.set(t(0),cat);categories.push(cat);}
+  if(cat.questions.length>=10)fail('Nejvýše 10 otázek v kategorii '+cat.name+'.');
+  cat.questions.push(q);count++;
+ }
+ if(!count)fail('Sešit neobsahuje žádné vyplněné otázky.');
+ return {importedExcel:true,title:file.name.replace(/\.xlsx$/i,'').slice(0,80)||'Vlastní Riskuj',categories,final};
+}
+function template(){const a=Uint8Array.from(atob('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'),x=>x.charCodeAt(0));return new Blob([a],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});}
+window.RiskujWorkbook={read,template};
+})();
+
+</script>
+<script type="application/json" id="riskujMathBundle"></script>
+<script>
+/* Local MathJax 3.2.2 TeX/SVG for Excel cards, lazy-loaded as a compressed,
+   verified bundle. No network service receives workbook content. */
+(()=>{'use strict';
+const base=location.protocol==='file:'?new URL('https://bernio.cz/riskuj/'):new URL('./',location.href),files=Array.from({length:8},(_,i)=>'mathjax/tex-svg-'+String(i).padStart(2,'0')+'.bin?v=1');
+const digest='5f3b6082b8973b8fc2504efb383619edf955dc28257ba9a0a8d97960979b1c88';
+let loading=null,ready=false,bundle=null;const cache=new Map();
+const pattern=/\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]|\$\$([\s\S]+?)\$\$|(?<!\$)\$([^$\n]+?)\$(?!\$)/g;
+function parts(s){s=String(s??'');let result=[],pos=0;for(const m of s.matchAll(pattern)){if(m.index>pos)result.push({text:s.slice(pos,m.index)});result.push({math:m.slice(1).find(x=>x!==undefined),raw:m[0]});pos=m.index+m[0].length;}if(pos<s.length)result.push({text:s.slice(pos)});return result;}
+const has=s=>parts(s).some(p=>p.math!==undefined);
+async function bundleBytes(){if(bundle)return bundle;const embedded=document.getElementById('riskujMathBundle')?.textContent.trim();let b;
+ if(embedded)b=Uint8Array.from(atob(embedded),x=>x.charCodeAt(0)).buffer;
+ else {const chunks=await Promise.all(files.map(async x=>{const r=await fetch(new URL(x,base));if(!r.ok)throw Error('Chybí místní MathJax. Obnov stránku.');return new Uint8Array(await r.arrayBuffer())}));b=await new Blob(chunks).arrayBuffer();}
+ const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');if(hash!==digest)throw Error('MathJax se nenačetl celý. Obnov stránku.');bundle=b;return b;}
+ async function exportBundle(){const b=new Uint8Array(await bundleBytes());let raw='';for(let i=0;i<b.length;i+=16000)raw+=String.fromCharCode(...b.subarray(i,i+16000));return btoa(raw);}
+
+async function ensure(){if(ready)return;if(!loading){loading=(async()=>{
+ if(!window.DecompressionStream)throw Error('Pro matematické vzorce potřebuješ novější prohlížeč.');
+ const b=await bundleBytes(),blob=new Blob([b]);
+
+ const code=await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).blob(),url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+ window.MathJax={startup:{typeset:false},loader:{paths:{mathjax:new URL('mathjax/',base).href}},options:{enableMenu:false,enableAssistiveMml:false},tex:{packages:['base','ams'],maxBuffer:3000,maxMacros:1000},svg:{fontCache:'none'}};
+ try{await new Promise((ok,no)=>{const s=document.createElement('script');s.src=url;s.onload=ok;s.onerror=()=>no(Error('MathJax není dostupný.'));document.head.append(s)});await window.MathJax.startup.promise;if(typeof window.MathJax.tex2svg!=='function')throw Error('MathJax není připravený.');ready=true;}finally{URL.revokeObjectURL(url)}
+ })().catch(e=>{loading=null;throw e;});}return loading;}
+function svg(tex){if(tex.length>500||/\\(?:href|url|html\w*|class|style|cssId|require|def|gdef|newcommand|renewcommand|includegraphics|unicode|write|input)\b/i.test(tex))throw Error('Nepodporovaný matematický příkaz nebo příliš dlouhý vzorec.');
+ if(cache.has(tex))return cache.get(tex).cloneNode(true);const container=window.MathJax.tex2svg(tex,{display:false}),s=container.querySelector('svg');if(!s||s.querySelector('[data-mml-node="merror"]'))throw Error('Chyba v matematickém vzorci: '+tex.slice(0,80));
+ // Restrict output to MathJax-generated vector graphics. No links, external
+ // images, HTML or script from an imported spreadsheet enter the live DOM.
+ for(const el of [s,...s.querySelectorAll('*')]){if(!['svg','g','path','rect','line','circle','ellipse','polygon','polyline','text','title','defs','use'].includes(el.localName)){el.remove();continue;}for(const a of [...el.attributes])if(/^on/i.test(a.name)||((a.localName==='href'||a.localName==='src')&&!a.value.startsWith('#'))||a.localName==='style'&&el!==s)el.removeAttributeNode(a);}
+ s.removeAttribute('role');s.setAttribute('aria-hidden','true');s.classList.add('imported-math');if(cache.size>=400)cache.delete(cache.keys().next().value);cache.set(tex,s.cloneNode(true));return s;}
+function expressionsOf(pack){const result=new Set();for(const q of [...pack.categories.flatMap(c=>c.questions),pack.final])for(const field of ['question','answer','note'])for(const p of parts(q?.[field]))if(p.math!==undefined)result.add(p.math);return result;}
+async function prepare(pack,validate=true){const expressions=expressionsOf(pack);
+ if(!expressions.size)return;await ensure();if(validate){let i=0;for(const math of expressions){svg(math);if(++i%25===0)await new Promise(r=>setTimeout(r,0));}}}
+function fill(el,value){el.replaceChildren();if(!has(value)){el.textContent=value??'';return;}for(const p of parts(value)){if(p.math===undefined){el.append(document.createTextNode(p.text));continue;}if(ready){try{el.append(svg(p.math));continue;}catch{}}const span=document.createElement('span');span.textContent=p.raw;span.className='math-pending';el.append(span);ensure().then(()=>{if(span.isConnected)try{span.replaceWith(svg(p.math))}catch{}}).catch(()=>{});}}
+window.QuizMath={has,fill,prepare,exportBundle,needs:pack=>expressionsOf(pack).size>0};
+})();
+
+</script>
 <script>
 const EMBEDDED_VARIANT = window.__RISKUJ_EMBEDDED_VARIANT__ || null;
 function clone(obj){return JSON.parse(JSON.stringify(obj))}
@@ -430,6 +585,7 @@ function render(){
     });
   }
   renderScoreboard();
+  $("finalBtn").disabled=!!QUIZ_DATA.importedExcel&&!QUIZ_DATA.final.question;
   $("finalBtn").textContent=state.finalPlayed?"★ Finále odehráno":"★ Finální Riskuj";
 }
 
@@ -552,9 +708,9 @@ function openQuestion(ci,qi){
   stopTimer(); pendingAwards={}; current={ci,qi,q:QUIZ_DATA.categories[ci].questions[qi],key:`${ci}-${qi}`};
   $("qCategory").textContent=QUIZ_DATA.categories[ci].name;
   $("qValue").textContent=current.q.value+" bodů";
-  $("questionText").textContent=current.q.question;
-  $("answerText").textContent=current.q.answer;
-  $("answerNote").textContent=current.q.note||"";
+  QuizMath.fill($("questionText"),current.q.question);
+  QuizMath.fill($("answerText"),current.q.answer);
+  QuizMath.fill($("answerNote"),current.q.note||"");
   $("answerBox").classList.remove("show");
 
   clearImageElement("imageBox","questionImage");
@@ -729,13 +885,17 @@ function importJsonFile(file){
 function syncEditorForExport(){
   if($("editorOverlay").classList.contains("show")&&editorDraft){syncEditorDraft();QUIZ_DATA=normalizeQuizData(editorDraft);saveQuizData();render();}
 }
-function downloadPortableHtml(){
+async function downloadPortableHtml(){
   syncEditorForExport();
   const payload=variantPayload();payload.variantId=`v${Date.now().toString(36)}-${Math.random().toString(36).slice(2,8)}`;
   const el=$("embeddedVariant");const original=el.textContent;
   const json=JSON.stringify(payload).replace(/</g,"\\u003c").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029");
   el.textContent=`window.__RISKUJ_EMBEDDED_VARIANT__=${json};`;
+  const mathEl=$("riskujMathBundle"),oldMath=mathEl.textContent;
+  try{if(QuizMath.needs(payload.quizData))mathEl.textContent=await QuizMath.exportBundle();}
+  catch(e){el.textContent=original;toast('Matematické vzorce nejsou připravené. Obnov stránku.');return;}
   const html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+  mathEl.textContent=oldMath;
   el.textContent=original;
   triggerDownload(new Blob([html],{type:"text/html;charset=utf-8"}),safeFileName(state.title,"html"));toast("Přenositelný HTML stažen");
 }
@@ -750,7 +910,7 @@ function openFinal(){
 function showFinal(){
   finalWagers=[...document.querySelectorAll("[data-wager]")].map((inp,i)=>Math.max(0,Math.min(Number(inp.value)||0,Math.max(0,state.teams[i].score))));
   $("finalSetupStage").style.display="none";$("finalQuestionStage").style.display="block";
-  $("finalCategory").textContent=QUIZ_DATA.final.category;$("finalQuestion").textContent=QUIZ_DATA.final.question;$("finalAnswer").textContent=QUIZ_DATA.final.answer;$("finalNote").textContent=QUIZ_DATA.final.note||"";$("finalAnswerBox").classList.remove("show");
+  $("finalCategory").textContent=QUIZ_DATA.final.category;QuizMath.fill($("finalQuestion"),QUIZ_DATA.final.question);QuizMath.fill($("finalAnswer"),QUIZ_DATA.final.answer);QuizMath.fill($("finalNote"),QUIZ_DATA.final.note||"");$("finalAnswerBox").classList.remove("show");
   finalRemaining=QUIZ_DATA.final.time||45;updateFinalTimer();renderFinalResults();
 }
 function renderFinalResults(){
@@ -832,10 +992,49 @@ $("undoBtn").onclick=undoScore;
 $("closeManual").onclick=()=>$("manualOverlay").classList.remove("show");$("saveManual").onclick=saveManual;
 $("finalBtn").onclick=openFinal;$("closeFinal").onclick=()=>{stopFinalTimer();$("finalOverlay").classList.remove("show")};$("showFinalQuestion").onclick=showFinal;$("showFinalAnswer").onclick=()=>$("finalAnswerBox").classList.add("show");$("finalTimerStart").onclick=startFinalTimer;$("finalTimerPause").onclick=stopFinalTimer;$("finalTimerReset").onclick=resetFinalTimer;$("finishFinal").onclick=()=>{stopFinalTimer();state.finalPlayed=true;saveState();$("finalOverlay").classList.remove("show");render();toast("Finále dokončeno")};
 
+
+let excelDraft=null,excelBusy=false;
+const EXCEL_BACKUP_KEY=QUIZ_STORAGE_KEY+'-excel-previous';
+function openExcel(){excelDraft=null;$("excelStatus").textContent='';$("excelStart").disabled=true;$("excelRestore").hidden=!localStorage.getItem(EXCEL_BACKUP_KEY);$("excelOverlay").classList.add("show")}
+function closeExcel(){if(!excelBusy){excelDraft=null;$("excelOverlay").classList.remove("show")}}
+function saveImportedQuiz(quiz,newState,backup=null){
+ const oldQuiz=localStorage.getItem(QUIZ_STORAGE_KEY),oldState=localStorage.getItem(STORAGE_KEY),oldBackup=localStorage.getItem(EXCEL_BACKUP_KEY);
+ try{
+  if(backup!==null)localStorage.setItem(EXCEL_BACKUP_KEY,JSON.stringify(backup));
+  localStorage.setItem(QUIZ_STORAGE_KEY,JSON.stringify(quiz));localStorage.setItem(STORAGE_KEY,JSON.stringify(newState));
+ }catch(e){for(const [k,v] of [[QUIZ_STORAGE_KEY,oldQuiz],[STORAGE_KEY,oldState],[EXCEL_BACKUP_KEY,oldBackup]]){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch{}}throw Error('Místní úložiště je plné. Zmenši obrázky nebo uvolni místo. Hra nebyla změněna.')}
+ QUIZ_DATA=quiz;state=newState;render();
+}
+$("excelBtn").onclick=openExcel;$("closeExcel").onclick=closeExcel;
+$("excelTemplate").onclick=()=>triggerDownload(RiskujWorkbook.template(),"Riskuj-sablona.xlsx");
+$("excelUpload").onclick=()=>$("excelFile").click();
+$("excelFile").onchange=async e=>{
+ const f=e.target.files?.[0];e.target.value='';if(!f||excelBusy)return;excelBusy=true;excelDraft=null;$("excelStart").disabled=true;$("excelUpload").disabled=true;$("excelStatus").textContent='Načítám Excel…';
+ try{const data=await RiskujWorkbook.read(f);await QuizMath.prepare(data);excelDraft=normalizeQuizData(data);
+ $("excelStatus").textContent=excelDraft.categories.length+' kategorií · '+excelDraft.categories.reduce((n,c)=>n+c.questions.length,0)+' otázek'+(excelDraft.final.question?' · finále':'');$("excelStart").disabled=false;
+ }catch(e){$("excelStatus").textContent=e.message||'Excel nelze načíst.';}
+ finally{excelBusy=false;$("excelUpload").disabled=false;}
+};
+$("excelStart").onclick=()=>{
+ if(!excelDraft||excelBusy)return;
+ try{const backup=localStorage.getItem(EXCEL_BACKUP_KEY)?null:{quizData:clone(QUIZ_DATA),state:clone(state)};
+ const next={...clone(state),title:excelDraft.title,teams:state.teams.map(t=>({...t,score:0})),used:{},history:[],finalPlayed:false};saveImportedQuiz(excelDraft,next,backup);
+ closeExcel();toast('Vlastní hra připravena');
+ }catch(e){$("excelStatus").textContent=e.message}
+};
+$("excelRestore").onclick=()=>{
+ if(!confirm('Vrátit hru před prvním importem Excelu? Aktuální vlastní hra bude nahrazena.'))return;
+ try{const old=JSON.parse(localStorage.getItem(EXCEL_BACKUP_KEY));if(!old?.quizData||!old?.state)throw Error('Záloha chybí.');
+ // Removing backup first frees quota; restore it if saving fails.
+ localStorage.removeItem(EXCEL_BACKUP_KEY);try{saveImportedQuiz(normalizeQuizData(old.quizData),old.state)}catch(e){localStorage.setItem(EXCEL_BACKUP_KEY,JSON.stringify(old));throw e;}
+ closeExcel();toast('Předchozí hra obnovena');}catch(e){$("excelStatus").textContent=e.message;}
+};
+
 window.addEventListener("keydown",e=>{
   if(e.key==="Escape"){
     if($("contentOverlay").classList.contains("show")) closeContentView();
     else if($("questionOverlay").classList.contains("show")) closeQuestion(true);
+    else if($("excelOverlay").classList.contains("show")) closeExcel();
     else if($("setupOverlay").classList.contains("show")) $("setupOverlay").classList.remove("show");
     else if($("editorOverlay").classList.contains("show")) $("editorOverlay").classList.remove("show");
     else if($("manualOverlay").classList.contains("show")) $("manualOverlay").classList.remove("show");
